@@ -1,0 +1,17 @@
+{% extends "core/base.html" %}
+
+{% block title %}Booking Confirmed | Bus System{% endblock %}
+
+{% block content %}
+    <h1>Booking Confirmed</h1>
+    <p class="subtitle">Your seats have been reserved.</p>
+    <section class="panel form-panel">
+        <p><strong>Passenger:</strong> {{ booking.passenger_name }}</p>
+        <p><strong>Trip:</strong> {{ booking.schedule.route.start_point }} → {{ booking.schedule.route.end_point }}</p>
+        <p><strong>Departure:</strong> {{ booking.schedule.departure_time|time:"H:i" }}</p>
+        <p><strong>Seats:</strong> {{ booking.seats_booked }}</p>
+        <p><strong>Demo payment:</strong> ₹{{ booking.payment.amount|floatformat:2 }}</p>
+        <p class="notice">This is a demo payment record only. No money was charged.</p>
+        <a class="button" href="{% url 'bookings_list' %}">View bookings</a>
+    </section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "core/base.html" %}
+
+{% block title %}Payments | Bus System{% endblock %}
+
+{% block content %}
+    <h1>Payment Records</h1>
+    <p class="subtitle">Demo checkout records no real charge. Existing records may not have a tracked status.</p>
+    <section class="panel">
+        <table>
+            <thead><tr><th>Passenger</th><th>Amount</th><th>Payment date</th><th>Booking</th><th>Status</th></tr></thead>
+            <tbody>
+                {% for payment in payments %}
+                    <tr>
+                        <td>{{ payment.passenger_name }}</td>
+                        <td>₹{{ payment.amount|floatformat:2 }}</td>
+                        <td>{{ payment.payment_date|date:"M j, Y, H:i" }}</td>
+                        <td>{% if payment.booking_id %}#{{ payment.booking_id }}{% else %}—{% endif %}</td>
+                        <td>{{ payment.get_status_display }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td class="empty" colspan="5">No payments found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+{% endblock %}

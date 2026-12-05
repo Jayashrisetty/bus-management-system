@@ -1,0 +1,27 @@
+{% extends "core/base.html" %}
+
+{% block title %}Bookings | Bus System{% endblock %}
+
+{% block content %}
+    <h1>Passenger Bookings</h1>
+    <p class="subtitle">Current booking records and the seats reserved.</p>
+    <p><a class="button" href="{% url 'booking_create' %}">Book a seat</a></p>
+    <section class="panel">
+        <table>
+            <thead><tr><th>Passenger</th><th>Route</th><th>Departure</th><th>Arrival</th><th>Seats</th></tr></thead>
+            <tbody>
+                {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.passenger_name }}</td>
+                        <td>{{ booking.schedule.route.start_point }} → {{ booking.schedule.route.end_point }}</td>
+                        <td>{{ booking.schedule.departure_time|time:"H:i" }}</td>
+                        <td>{{ booking.schedule.arrival_time|time:"H:i" }}</td>
+                        <td>{{ booking.seats_booked }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td class="empty" colspan="5">No bookings found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+{% endblock %}

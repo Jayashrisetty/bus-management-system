@@ -1,0 +1,15 @@
+{% extends "core/base.html" %}
+
+{% block title %}Home | Bus System{% endblock %}
+
+{% block content %}
+    <h1>Automated Bus Scheduling System</h1>
+    <p class="subtitle">View routes, schedules, passenger bookings, and payment records.</p>
+    <p><a class="button" href="{% url 'booking_create' %}">Book a seat</a></p>
+    <section class="stats" aria-label="System record counts">
+        <a class="stat" href="{% url 'routes_list' %}"><strong>{{ route_count }}</strong><span>Bus routes</span></a>
+        <a class="stat" href="{% url 'schedules_list' %}"><strong>{{ schedule_count }}</strong><span>Schedules</span></a>
+        <a class="stat" href="{% url 'bookings_list' %}"><strong>{{ booking_count }}</strong><span>Bookings</span></a>
+        <a class="stat" href="{% url 'payments_list' %}"><strong>{{ payment_count }}</strong><span>Payments</span></a>
+    </section>
+{% endblock %}

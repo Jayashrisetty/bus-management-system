@@ -1,0 +1,18 @@
+{% extends "core/base.html" %}
+
+{% block title %}Book a Seat | Bus System{% endblock %}
+
+{% block content %}
+    <h1>Book a Bus Seat</h1>
+    <p class="subtitle">Choose a trip and number of seats. No account is needed.</p>
+    <section class="panel form-panel">
+        <p class="notice">Demo checkout only: no real payment will be taken. The fare will be recorded as a demo payment after booking.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {{ form.as_p }}
+            <p class="form-note">The displayed fare is per seat. Each schedule has a limit of 40 seats; unavailable seats cannot be booked.</p>
+            <button class="button" type="submit">Book and complete demo payment</button>
+        </form>
+    </section>
+{% endblock %}

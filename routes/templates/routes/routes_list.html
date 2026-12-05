@@ -1,0 +1,25 @@
+{% extends "core/base.html" %}
+
+{% block title %}Routes | Bus System{% endblock %}
+
+{% block content %}
+    <h1>Available Bus Routes</h1>
+    <p class="subtitle">Browse route endpoints and distances.</p>
+    <section class="panel">
+        <table>
+            <thead><tr><th>Route</th><th>Start</th><th>Destination</th><th>Distance</th></tr></thead>
+            <tbody>
+                {% for route in routes %}
+                    <tr>
+                        <td>{{ route.route_name }}</td>
+                        <td>{{ route.start_point }}</td>
+                        <td>{{ route.end_point }}</td>
+                        <td>{{ route.distance_km }} km</td>
+                    </tr>
+                {% empty %}
+                    <tr><td class="empty" colspan="4">No routes available yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+{% endblock %}

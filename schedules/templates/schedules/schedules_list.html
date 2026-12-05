@@ -1,0 +1,27 @@
+{% extends "core/base.html" %}
+
+{% block title %}Schedules | Bus System{% endblock %}
+
+{% block content %}
+    <h1>Bus Schedules</h1>
+    <p class="subtitle">Departure, arrival, route, and fare information.</p>
+    <section class="panel">
+        <table>
+            <thead><tr><th>Route</th><th>Departure</th><th>Arrival</th><th>Fare</th><th>Seats available</th><th></th></tr></thead>
+            <tbody>
+                {% for schedule in schedules %}
+                    <tr>
+                        <td>{{ schedule.route.start_point }} → {{ schedule.route.end_point }}</td>
+                        <td>{{ schedule.departure_time|time:"H:i" }}</td>
+                        <td>{{ schedule.arrival_time|time:"H:i" }}</td>
+                        <td>₹{{ schedule.fare|floatformat:2 }}</td>
+                        <td>{{ schedule.available_seats }} / {{ schedule.seat_capacity }}</td>
+                        <td>{% if schedule.available_seats %}<a href="{% url 'booking_create' %}?schedule={{ schedule.pk }}">Book</a>{% else %}Full{% endif %}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td class="empty" colspan="6">No schedules available yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+{% endblock %}
